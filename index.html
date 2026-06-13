@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BIG SOMO CARS & ELECTRONICS — Powered by Somefost Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --obs:#080810;--void:#0D0D18;--panel:#12121F;--card:#181828;--rim:#222238;
+  --chrome:#C8CDD6;--silver:#8892A4;--ghost:#3A3A55;
+  --gold:#D4A017;--goldl:#F0C040;--goldp:#1A1200;
+  --elec:#00D4FF;--red:#E8341A;--green:#22C55E;--white:#FFFFFF;
+  --sh:0 4px 32px rgba(212,160,23,.15);--shlg:0 12px 64px rgba(212,160,23,.22);
+  --r:10px;--rsm:6px;--rlg:16px;
+}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",sans-serif;background:var(--obs);color:var(--chrome);overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--void)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:"Inter",sans-serif}
+input,select,textarea{font-family:"Inter",sans-serif}
+img{display:block}
+.page{display:none!important}.page.on{display:block!important}
+
+/* NAV */
+#topnav{position:sticky;top:0;z-index:100;background:rgba(8,8,16,.94);
+  backdrop-filter:blur(18px);border-bottom:1px solid rgba(212,160,23,.18);
+  display:flex;align-items:center;justify-content:space-between;padding:0 36px;height:66px}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer}
+.brand-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--gold),var(--goldl));
+  border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-family:"Bebas Neue",sans-serif;font-size:1.4rem;color:var(--obs);letter-spacing:1px}
+.brand-text b{display:block;font-family:"Bebas Neue",sans-serif;font-size:1.1rem;
+  letter-spacing:3px;color:var(--white)}
+.brand-text span{font-size:.6rem;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:3px}
+.nav-links a,.nav-links button{background:none;border:none;color:var(--silver);
+  font-size:.81rem;font-weight:500;padding:7px 13px;border-radius:20px;transition:.18s;cursor:pointer}
+.nav-links a:hover,.nav-links button:hover{color:var(--white);background:rgba(255,255,255,.06)}
+.cart-btn{background:linear-gradient(135deg,var(--gold),var(--goldl))!important;
+  color:var(--obs)!important;font-weight:700!important;padding:8px 18px!important;
+  border-radius:20px!important;display:flex!important;align-items:center;gap:6px}
+.cbadge{background:var(--obs);color:var(--gold);border-radius:50%;
+  width:18px;height:18px;display:flex;align-items:center;justify-content:center;
+  font-size:.65rem;font-weight:800}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;background:var(--void);
+  min-height:100vh;display:flex;align-items:center}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.38;filter:brightness(.55) saturate(1.3)}
+.hero-grad{position:absolute;inset:0;background:
+  linear-gradient(to right,rgba(8,8,16,.96) 0%,rgba(8,8,16,.55) 55%,rgba(8,8,16,.8) 100%),
+  linear-gradient(to top,rgba(8,8,16,.92) 0%,transparent 60%)}
+.hero-scan{position:absolute;top:0;left:-100%;width:55%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(212,160,23,.055),transparent);
+  animation:scan 5s ease-in-out infinite;z-index:1;pointer-events:none}
+@keyframes scan{0%{left:-60%}100%{left:110%}}
+.hero-rays{position:absolute;right:-8%;top:50%;transform:translateY(-50%);
+  width:780px;height:780px;opacity:.09;z-index:1;pointer-events:none;
+  animation:slowspin 32s linear infinite}
+@keyframes slowspin{to{transform:translateY(-50%) rotate(360deg)}}
+.hero-inner{position:relative;z-index:2;padding:0 52px;max-width:820px}
+.h-pill{display:inline-flex;align-items:center;gap:8px;
+  background:rgba(212,160,23,.12);border:1px solid rgba(212,160,23,.3);
+  color:var(--gold);font-size:.71rem;font-weight:700;letter-spacing:3px;
+  padding:5px 14px;border-radius:20px;margin-bottom:20px;text-transform:uppercase}
+.h-pill::before{content:"";width:6px;height:6px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 8px var(--gold);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+.hero-inner h1{font-family:"Bebas Neue",sans-serif;
+  font-size:clamp(3.4rem,8vw,6.8rem);line-height:.93;letter-spacing:2px;
+  color:var(--white);margin-bottom:10px}
+.hero-inner h1 .gd{color:var(--gold)}
+.hero-inner h1 .ol{-webkit-text-stroke:1.5px rgba(255,255,255,.28);color:transparent}
+.hero-sub{color:var(--silver);font-size:1rem;line-height:1.78;
+  max-width:460px;margin-bottom:34px;font-weight:300}
+.hero-stats{display:flex;gap:30px;margin-bottom:38px}
+.hstat-n{font-family:"Bebas Neue",sans-serif;font-size:2.1rem;
+  color:var(--gold);letter-spacing:1px;line-height:1}
+.hstat-l{font-size:.66rem;color:var(--silver);letter-spacing:2px;
+  text-transform:uppercase;margin-top:2px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--goldl));
+  color:var(--obs);font-weight:700;padding:13px 30px;border-radius:30px;border:none;
+  font-size:.95rem;letter-spacing:.5px;transition:.2s;
+  box-shadow:0 4px 24px rgba(212,160,23,.38)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(212,160,23,.52)}
+.btn-ghost{background:transparent;color:var(--chrome);font-weight:600;
+  padding:12px 26px;border-radius:30px;border:1.5px solid rgba(200,205,214,.28);
+  font-size:.95rem;transition:.2s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.scroll-ind{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:var(--silver);font-size:.67rem;letter-spacing:2px;
+  animation:bounce 2.5s infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}
+  50%{transform:translateX(-50%) translateY(7px)}}
+.scroll-ind::after{content:"";width:1px;height:36px;
+  background:linear-gradient(var(--gold),transparent)}
+
+/* MARQUEE */
+.brand-strip{background:var(--panel);border-top:1px solid rgba(212,160,23,.12);
+  border-bottom:1px solid rgba(212,160,23,.12);padding:18px 0;overflow:hidden}
+.mtrack{display:flex;gap:44px;animation:marquee 24s linear infinite;
+  white-space:nowrap;align-items:center;width:max-content}
+.mtrack:hover{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mbrand{font-family:"Bebas Neue",sans-serif;font-size:1.35rem;letter-spacing:3px;
+  color:rgba(200,205,214,.28);transition:.2s;cursor:default}
+.mbrand:hover{color:var(--gold)}
+.msep{color:rgba(212,160,23,.3);font-size:1rem}
+
+/* ANN BAR */
+#ann-bar{display:none;background:linear-gradient(90deg,var(--goldp),rgba(212,160,23,.14));
+  border-bottom:1px solid rgba(212,160,23,.3);padding:10px 24px;text-align:center;
+  font-size:.88rem;font-weight:600;color:var(--goldl);letter-spacing:.3px}
+
+/* SECTION */
+.sec-wrap{max-width:1300px;margin:0 auto;padding:72px 28px}
+.sec-eye{font-size:.69rem;font-weight:700;letter-spacing:4px;color:var(--gold);
+  text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sec-eye::before{content:"";width:22px;height:1px;background:var(--gold)}
+.sec-h{font-family:"Bebas Neue",sans-serif;font-size:clamp(2rem,4vw,3.4rem);
+  letter-spacing:2px;color:var(--white);line-height:1}
+.sec-h em{color:var(--gold);font-style:normal}
+.sec-sub{color:var(--silver);font-size:.9rem;margin-top:7px;line-height:1.7}
+
+/* CAT TABS */
+.cat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0}
+.ctab{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  color:var(--silver);padding:8px 20px;border-radius:20px;font-size:.81rem;
+  font-weight:600;transition:.18s;letter-spacing:.3px}
+.ctab:hover{border-color:rgba(212,160,23,.4);color:var(--chrome)}
+.ctab.on{background:var(--gold);border-color:var(--gold);color:var(--obs)}
+
+/* PRODUCT GRID */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:20px}
+.pcard{background:var(--card);border-radius:var(--rlg);overflow:hidden;
+  border:1px solid rgba(255,255,255,.06);transition:.26s}
+.pcard:hover{border-color:rgba(212,160,23,.38);box-shadow:var(--shlg);transform:translateY(-6px)}
+.pcard-thumb{position:relative;overflow:hidden;background:var(--rim)}
+.pcard-thumb img{width:100%;height:215px;object-fit:cover;transition:.4s;display:block}
+.pcard-thumb:hover img{transform:scale(1.05)}
+.pcard-ph{width:100%;height:215px;display:flex;align-items:center;justify-content:center;
+  font-size:4.5rem;background:linear-gradient(135deg,var(--rim),var(--panel))}
+.pcard-badge{position:absolute;top:11px;left:11px;font-size:.63rem;font-weight:800;
+  padding:3px 10px;border-radius:11px;letter-spacing:.8px;text-transform:uppercase}
+.b-hot{background:var(--red);color:#fff}
+.b-new{background:var(--elec);color:#000}
+.b-rent{background:#7C3AED;color:#fff}
+.b-featured{background:var(--gold);color:var(--obs)}
+.avail-tag{position:absolute;bottom:9px;right:9px;font-size:.62rem;font-weight:700;
+  padding:3px 9px;border-radius:10px;letter-spacing:.5px;
+  background:rgba(0,0,0,.72)}
+.pcard-body{padding:15px}
+.pcard-brand{font-size:.63rem;font-weight:700;letter-spacing:2px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:3px}
+.pcard-name{font-family:"Rajdhani",sans-serif;font-size:1.12rem;font-weight:700;
+  color:var(--white);margin-bottom:4px;letter-spacing:.4px}
+.pcard-meta{font-size:.69rem;color:var(--silver);margin-bottom:6px}
+.spec-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.sc-chip{font-size:.63rem;color:var(--silver);background:rgba(255,255,255,.05);
+  padding:2px 7px;border-radius:5px;border:1px solid rgba(255,255,255,.08)}
+.pcard-desc{font-size:.77rem;color:var(--silver);line-height:1.54;margin-bottom:11px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcard-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pcard-price{font-family:"Bebas Neue",sans-serif;font-size:1.3rem;
+  letter-spacing:1px;color:var(--gold)}
+.pcard-unit{font-size:.63rem;color:var(--silver);font-family:"Inter",sans-serif;
+  font-weight:400;display:block}
+.pcard-acts{display:flex;gap:5px}
+.bsm{padding:7px 13px;border-radius:15px;font-size:.75rem;font-weight:600;
+  border:none;transition:.18s;cursor:pointer;font-family:"Inter",sans-serif}
+.bsm-g{background:var(--gold);color:var(--obs)}.bsm-g:hover{background:var(--goldl)}
+.bsm-o{background:rgba(255,255,255,.07);color:var(--chrome);
+  border:1px solid rgba(255,255,255,.1)}.bsm-o:hover{border-color:var(--gold);color:var(--gold)}
+
+/* WHY SECTION */
+.why-sec{background:var(--panel);border-top:1px solid rgba(212,160,23,.1);
+  border-bottom:1px solid rgba(212,160,23,.1);padding:70px 28px}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:18px;margin-top:38px}
+.feat-card{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--rlg);padding:22px 18px;transition:.2s}
+.feat-card:hover{border-color:rgba(212,160,23,.3);background:var(--card)}
+.feat-icon{font-size:2.2rem;margin-bottom:10px}
+.feat-title{font-family:"Rajdhani",sans-serif;font-size:1rem;font-weight:700;
+  color:var(--white);letter-spacing:.5px;margin-bottom:5px}
+.feat-desc{font-size:.78rem;color:var(--silver);line-height:1.6}
+
+/* CONTACT */
+.contact-wrap{background:var(--panel);border-radius:var(--rlg);overflow:hidden;
+  display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(212,160,23,.12)}
+.c-left{padding:46px 40px;background:linear-gradient(135deg,rgba(212,160,23,.07),transparent)}
+.c-right{padding:46px 40px;border-left:1px solid rgba(212,160,23,.1)}
+.cdet{display:flex;align-items:center;gap:13px;margin-bottom:14px;
+  padding:13px 15px;background:rgba(255,255,255,.03);
+  border-radius:var(--rsm);border:1px solid rgba(255,255,255,.06)}
+.cdet-ic{font-size:1.4rem;min-width:34px;text-align:center}
+.cdet-in small{display:block;font-size:.63rem;font-weight:700;
+  letter-spacing:1.5px;color:var(--ghost);text-transform:uppercase;margin-bottom:2px}
+.cdet-in a,.cdet-in span{font-size:.89rem;color:var(--gold);font-weight:600}
+.fg{margin-bottom:11px}
+.fg label{display:block;font-size:.74rem;font-weight:600;color:var(--silver);
+  margin-bottom:3px;letter-spacing:.3px}
+.fi{width:100%;padding:9px 12px;border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--rsm);font-size:.87rem;background:rgba(255,255,255,.04);
+  color:var(--white);outline:none;transition:.18s}
+.fi:focus{border-color:var(--gold);background:rgba(212,160,23,.06)}
+.fi option{background:var(--panel);color:var(--chrome)}
+textarea.fi{resize:vertical;min-height:78px}
+
+/* FOOTER */
+footer{background:var(--obs);border-top:1px solid rgba(212,160,23,.12);padding:44px 36px 22px}
+.foot-grid{max-width:1300px;margin:0 auto;display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:30px}
+.foot-brand b{font-family:"Bebas Neue",sans-serif;font-size:1.25rem;
+  letter-spacing:3px;color:var(--white)}
+.foot-brand span{display:block;font-size:.63rem;letter-spacing:2px;
+  color:var(--gold);margin-bottom:9px}
+.foot-brand p{font-size:.79rem;color:var(--silver);line-height:1.72}
+.foot-col h4{font-family:"Rajdhani",sans-serif;font-size:.82rem;font-weight:700;
+  color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.foot-col a{display:block;font-size:.78rem;color:var(--silver);
+  margin-bottom:6px;transition:.15s}
+.foot-col a:hover{color:var(--gold)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:18px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:.73rem;color:var(--silver);max-width:1300px;margin:0 auto}
+.foot-bottom em{color:var(--gold);font-style:normal}
+
+/* CART */
+.cart-ov{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:200;
+  display:none;justify-content:flex-end}
+.cart-ov.on{display:flex}
+.cart-drawer{background:var(--panel);width:min(420px,100vw);height:100%;
+  overflow-y:auto;display:flex;flex-direction:column;
+  border-left:1px solid rgba(212,160,23,.2)}
+.cart-hd{background:var(--obs);padding:19px 22px;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid rgba(212,160,23,.14)}
+.cart-hd h2{font-family:"Bebas Neue",sans-serif;font-size:1.25rem;
+  letter-spacing:2px;color:var(--white)}
+.cart-x{background:rgba(255,255,255,.08);border:none;color:var(--chrome);
+  width:29px;height:29px;border-radius:50%;font-size:.88rem;cursor:pointer}
+.cart-body{flex:1;padding:14px 18px;overflow-y:auto}
+.cart-foot{padding:14px 18px;border-top:1px solid rgba(255,255,255,.07)}
+.citem{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.citem-thumb{width:50px;height:50px;border-radius:var(--rsm);background:var(--rim);
+  overflow:hidden;flex-shrink:0;font-size:1.6rem;display:flex;
+  align-items:center;justify-content:center}
+.citem-thumb img{width:100%;height:100%;object-fit:cover}
+.citem-name{font-weight:600;font-size:.85rem;color:var(--white)}
+.citem-sub{font-size:.73rem;color:var(--gold);margin-top:2px}
+.citem-row{display:flex;align-items:center;gap:7px;margin-top:5px}
+.qbtn{background:rgba(255,255,255,.08);border:none;width:24px;height:24px;
+  border-radius:50%;font-size:.83rem;color:var(--chrome);cursor:pointer;
+  display:flex;align-items:center;justify-content:center}
+.qbtn:hover{background:var(--gold);color:var(--obs)}
+.qnum{font-size:.82rem;font-weight:700;min-width:18px;text-align:center;color:var(--white)}
+.rm-btn{background:none;border:none;color:#e55;font-size:.72rem;
+  padding:2px 7px;border-radius:8px;margin-left:auto;cursor:pointer}
+.ctot-r{display:flex;justify-content:space-between;font-size:.84rem;
+  color:var(--silver);margin-bottom:6px}
+.ctot-r.big{font-weight:700;font-size:1rem;color:var(--gold);margin-top:4px}
+.co-form{margin-top:13px;display:flex;flex-direction:column;gap:8px}
+.co-form input,.co-form select{padding:9px 12px;border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--rsm);font-size:.86rem;background:rgba(255,255,255,.04);
+  color:var(--white);outline:none;width:100%;font-family:"Inter",sans-serif}
+.co-form input:focus,.co-form select:focus{border-color:var(--gold)}
+.co-form select option{background:var(--panel)}
+.place-btn{background:linear-gradient(135deg,var(--gold),var(--goldl));
+  color:var(--obs);border:none;padding:12px;border-radius:24px;
+  font-size:.92rem;font-weight:700;width:100%;margin-top:4px;
+  cursor:pointer;transition:.18s;font-family:"Inter",sans-serif}
+.place-btn:hover{opacity:.9}
+
+/* MODAL */
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:400;
+  display:none;align-items:center;justify-content:center;padding:20px}
+.modal-ov.on{display:flex}
+.modal-box{background:var(--panel);border-radius:var(--rlg);padding:28px;
+  max-width:640px;width:100%;max-height:88vh;overflow-y:auto;
+  border:1px solid rgba(212,160,23,.2)}
+.modal-box h2{font-family:"Bebas Neue",sans-serif;font-size:1.55rem;
+  letter-spacing:2px;color:var(--white);margin-bottom:14px}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;z-index:999;
+  background:var(--card);border:1px solid rgba(212,160,23,.3);
+  color:var(--chrome);padding:12px 17px;border-radius:var(--rsm);
+  font-size:.85rem;font-weight:500;box-shadow:var(--shlg);
+  transform:translateY(90px);transition:.3s;
+  display:flex;align-items:center;gap:8px;max-width:295px;pointer-events:none}
+.toast.on{transform:translateY(0)}
+.toast.err{border-color:var(--red);color:var(--red)}
+.toast.ok{border-color:var(--green);color:var(--green)}
+
+/* LOGIN */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 60% 40%,rgba(212,160,23,.09) 0%,var(--void) 70%)}
+.login-card{background:var(--panel);border-radius:var(--rlg);padding:40px 34px;
+  width:370px;box-shadow:var(--shlg);border:1px solid rgba(212,160,23,.22)}
+.login-logo{width:54px;height:54px;background:linear-gradient(135deg,var(--gold),var(--goldl));
+  border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-family:"Bebas Neue",sans-serif;font-size:1.55rem;color:var(--obs);
+  margin:0 auto 13px;letter-spacing:1px}
+.login-card h2{font-family:"Bebas Neue",sans-serif;text-align:center;
+  font-size:1.75rem;letter-spacing:2px;color:var(--white);margin-bottom:2px}
+.login-card p{text-align:center;font-size:.77rem;color:var(--silver);margin-bottom:22px}
+
+/* ADMIN */
+.adm-wrap{min-height:100vh;background:var(--void);display:flex;flex-direction:column}
+.adm-top{background:var(--obs);border-bottom:1px solid rgba(212,160,23,.18);
+  padding:0 22px;height:58px;display:flex;align-items:center;justify-content:space-between}
+.adm-top h1{font-family:"Bebas Neue",sans-serif;font-size:1.2rem;
+  letter-spacing:2px;color:var(--white)}
+.adm-top h1 em{color:var(--gold);font-style:normal}
+.adm-top-r{display:flex;align-items:center;gap:9px}
+.atbtn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  color:var(--silver);padding:6px 13px;border-radius:13px;
+  font-size:.78rem;font-weight:500;transition:.18s;cursor:pointer;font-family:"Inter",sans-serif}
+.atbtn:hover{color:var(--gold);border-color:rgba(212,160,23,.4)}
+.adm-layout{display:flex;flex:1;min-height:calc(100vh - 58px)}
+.adm-side{width:215px;background:var(--obs);border-right:1px solid rgba(212,160,23,.1);
+  flex-shrink:0;padding:12px 0}
+.asi{display:flex;align-items:center;gap:10px;padding:12px 18px;
+  color:var(--silver);font-size:.82rem;font-weight:500;cursor:pointer;
+  transition:.18s;border-left:3px solid transparent;position:relative}
+.asi .ai{font-size:1.05rem}
+.asi:hover{color:var(--chrome);background:rgba(255,255,255,.04)}
+.asi.on{color:var(--gold);background:rgba(212,160,23,.06);border-left-color:var(--gold)}
+.asi .notif{position:absolute;right:13px;background:var(--red);color:#fff;
+  border-radius:50%;width:18px;height:18px;font-size:.62rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center}
+.adm-main{flex:1;padding:26px;overflow-y:auto}
+.apanel{display:none}.apanel.on{display:block}
+.adm-h{font-family:"Bebas Neue",sans-serif;font-size:1.75rem;
+  letter-spacing:2px;color:var(--white);margin-bottom:3px}
+.adm-sub{font-size:.81rem;color:var(--silver);margin-bottom:20px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(162px,1fr));
+  gap:12px;margin-bottom:22px}
+.sc{background:var(--panel);border-radius:var(--rsm);padding:17px 15px;
+  border:1px solid rgba(255,255,255,.06);border-left:3px solid var(--gold)}
+.sc.b{border-left-color:#3B82F6}.sc.r{border-left-color:var(--red)}
+.sc.e{border-left-color:var(--elec)}
+.sv{font-family:"Bebas Neue",sans-serif;font-size:1.65rem;color:var(--gold);letter-spacing:1px}
+.sc.b .sv{color:#60A5FA}.sc.r .sv{color:var(--red)}.sc.e .sv{color:var(--elec)}
+.sl{font-size:.71rem;color:var(--silver);margin-top:2px;letter-spacing:.5px}
+.acard{background:var(--panel);border-radius:var(--r);padding:19px;
+  border:1px solid rgba(255,255,255,.06);margin-bottom:18px}
+.acard-h{font-family:"Rajdhani",sans-serif;font-size:.97rem;color:var(--gold);
+  font-weight:700;letter-spacing:.5px;padding-bottom:11px;
+  border-bottom:1px solid rgba(212,160,23,.14);margin-bottom:14px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.dt{width:100%;border-collapse:collapse;font-size:.8rem}
+.dt th{background:rgba(212,160,23,.08);padding:9px 10px;text-align:left;
+  font-size:.68rem;font-weight:700;color:var(--gold);
+  letter-spacing:.9px;text-transform:uppercase}
+.dt td{padding:10px 10px;border-bottom:1px solid rgba(255,255,255,.04);
+  vertical-align:middle;color:var(--chrome)}
+.dt tr:last-child td{border-bottom:none}
+.dt tr:hover td{background:rgba(255,255,255,.02)}
+.dbadge{display:inline-block;padding:3px 10px;border-radius:10px;
+  font-size:.67rem;font-weight:700;letter-spacing:.4px}
+.db-new{background:rgba(34,197,94,.14);color:var(--green)}
+.db-proc{background:rgba(245,197,24,.14);color:var(--gold)}
+.db-comp{background:rgba(0,212,255,.14);color:var(--elec)}
+.db-canc{background:rgba(232,52,26,.14);color:var(--red)}
+.fgrid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.al{display:block;font-size:.74rem;font-weight:600;color:var(--silver);
+  margin-bottom:4px;letter-spacing:.3px}
+.ai-inp{width:100%;padding:9px 12px;border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--rsm);font-size:.86rem;background:rgba(255,255,255,.04);
+  color:var(--white);outline:none;transition:.18s}
+.ai-inp:focus{border-color:var(--gold);background:rgba(212,160,23,.05)}
+.ai-inp option{background:var(--panel);color:var(--chrome)}
+textarea.ai-inp{resize:vertical;min-height:74px}
+.upload-area{border:2px dashed rgba(212,160,23,.3);border-radius:var(--rsm);
+  padding:20px;text-align:center;background:rgba(212,160,23,.04);cursor:pointer;transition:.18s}
+.upload-area:hover{border-color:var(--gold);background:rgba(212,160,23,.08)}
+.upload-area input{display:none}
+.btn-gs{background:linear-gradient(135deg,var(--gold),var(--goldl));
+  color:var(--obs);border:none;padding:9px 20px;border-radius:20px;
+  font-size:.83rem;font-weight:700;transition:.18s;cursor:pointer;font-family:"Inter",sans-serif}
+.btn-gs:hover{opacity:.9}
+.btn-del{background:rgba(232,52,26,.12);color:var(--red);
+  border:1px solid rgba(232,52,26,.25);padding:5px 11px;
+  border-radius:11px;font-size:.72rem;font-weight:600;cursor:pointer;font-family:"Inter",sans-serif}
+.btn-ed{background:rgba(212,160,23,.12);color:var(--gold);
+  border:1px solid rgba(212,160,23,.25);padding:5px 11px;
+  border-radius:11px;font-size:.72rem;font-weight:600;cursor:pointer;font-family:"Inter",sans-serif}
+.ssel{font-size:.71rem;padding:4px 7px;border-radius:6px;
+  border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);
+  color:var(--chrome);outline:none;cursor:pointer;margin-left:4px;font-family:"Inter",sans-serif}
+.ssel option{background:var(--panel)}
+.ann-wrap{background:rgba(212,160,23,.06);border:1px solid rgba(212,160,23,.2);
+  border-radius:var(--r);padding:15px;display:flex;align-items:flex-start;gap:11px}
+.ann-wrap textarea{flex:1;border:1px solid rgba(212,160,23,.2);border-radius:var(--rsm);
+  padding:8px 12px;font-size:.86rem;min-height:52px;resize:vertical;
+  background:rgba(0,0,0,.3);color:var(--white);outline:none;font-family:"Inter",sans-serif}
+.ann-wrap textarea:focus{border-color:var(--gold)}
+
+@media(max-width:768px){
+  #topnav{padding:0 14px}
+  .hero-inner{padding:0 22px}
+  .sec-wrap{padding:44px 16px}
+  .pgrid{grid-template-columns:1fr 1fr}
+  .adm-side{display:none}
+  .adm-layout{flex-direction:column}
+  .adm-main{padding:14px}
+  .contact-wrap{grid-template-columns:1fr}
+  .c-right{border-left:none;border-top:1px solid rgba(212,160,23,.1)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .fgrid2{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .pgrid{grid-template-columns:1fr}
+  .hero-inner h1{font-size:2.8rem}
+}
+</style>
+<!-- TOAST -->
+<div id="toast" class="toast"><span id="ti">⚡</span><span id="tm"></span></div>
+<!-- ANN BAR -->
+<div id="ann-bar"></div>
+
+<!-- ══ LOGIN PAGE ══ -->
+<div id="pg-login" class="page on">
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">BS</div>
+    <h2>ADMIN ACCESS</h2>
+    <p>BIG SOMO CARS & ELECTRONICS — Backend</p>
+    <div style="margin-bottom:11px">
+      <label class="al">Username</label>
+      <input id="lu" class="ai-inp" placeholder="admin" type="text">
+    </div>
+    <div style="margin-bottom:18px">
+      <label class="al">Password</label>
+      <input id="lp" class="ai-inp" placeholder="••••••••" type="password"
+        onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="btn-gs" style="width:100%;padding:12px;font-size:.93rem" onclick="doLogin()">SIGN IN →</button>
+    <p style="text-align:center;margin-top:14px;font-size:.75rem">
+      <a href="#" onclick="goPage('shop')"
+        style="color:var(--silver)" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--silver)'">
+        ← View Live Shop</a>
+    </p>
+  </div>
+</div>
+</div>
+
+<!-- ══ SHOP PAGE ══ -->
+<div id="pg-shop" class="page">
+
+<nav id="topnav">
+  <div class="brand" onclick="goPage('shop')">
+    <div class="brand-icon">BS</div>
+    <div class="brand-text">
+      <b>BIG SOMO</b>
+      <span>Cars · Electronics · Services</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#" onclick="filterNav('sale')">Cars</a>
+    <a href="#" onclick="filterNav('rental')">Rentals</a>
+    <a href="#" onclick="filterNav('electronics')">Electronics</a>
+    <a href="#" onclick="filterNav('goods')">Goods</a>
+    <a href="#" onclick="filterNav('services')">Services</a>
+    <a href="#" onclick="document.getElementById('contact-sec').scrollIntoView({behavior:'smooth'})">Contact</a>
+    <a href="#" onclick="goPage('login')" style="margin-left:4px">Admin</a>
+    <button class="cart-btn" onclick="toggleCart()">🛒 Cart
+      <span class="cbadge" id="cbadge">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img id="hero-img" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1800&q=80"
+      alt="Luxury Car" onerror="this.src='https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1800&q=80'">
+    <div class="hero-grad"></div>
+  </div>
+  <div class="hero-scan"></div>
+  <div class="hero-rays">
+    <svg viewBox="0 0 1000 1000" style="width:100%;height:100%">
+      <defs>
+        <linearGradient id="rg" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#D4A017" stop-opacity="0"/>
+          <stop offset="0.5" stop-color="#D4A017" stop-opacity="1"/>
+          <stop offset="1" stop-color="#D4A017" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g transform="translate(500,500)" id="rays-g"></g>
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <div class="h-pill">🚗 Ghana's #1 Auto &amp; Tech Destination</div>
+    <h1>
+      <span class="gd">BIG SOMO</span>
+      CARS &amp;
+      <span class="ol">ELECTRONICS</span>
+    </h1>
+    <p class="hero-sub">Rolls-Royce. Maybach. Bentley. Toyota. Mazda. The finest vehicles and genuine electronics in Ghana — buy, rent, or enquire today.</p>
+    <div class="hero-stats">
+      <div class="hstat">
+        <div class="hstat-n" id="h-cars">12+</div>
+        <div class="hstat-l">Vehicles</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n">15+</div>
+        <div class="hstat-l">Brands</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-n">500+</div>
+        <div class="hstat-l">Happy Clients</div>
+      </div>
+    </div>
+    <div class="hero-ctas">
+      <button class="btn-gold" onclick="document.getElementById('listings-sec').scrollIntoView({behavior:'smooth'})">
+        Browse Listings
+      </button>
+      <button class="btn-ghost" onclick="document.getElementById('contact-sec').scrollIntoView({behavior:'smooth'})">
+        Book Test Drive
+      </button>
+    </div>
+  </div>
+  <div class="scroll-ind">SCROLL</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="brand-strip">
+  <div class="mtrack">
+    <span class="mbrand">ROLLS-ROYCE</span><span class="msep">·</span>
+    <span class="mbrand">MAYBACH</span><span class="msep">·</span>
+    <span class="mbrand">BENTLEY</span><span class="msep">·</span>
+    <span class="mbrand">MERCEDES-BENZ</span><span class="msep">·</span>
+    <span class="mbrand">BMW</span><span class="msep">·</span>
+    <span class="mbrand">TOYOTA</span><span class="msep">·</span>
+    <span class="mbrand">MAZDA</span><span class="msep">·</span>
+    <span class="mbrand">LEXUS</span><span class="msep">·</span>
+    <span class="mbrand">PORSCHE</span><span class="msep">·</span>
+    <span class="mbrand">FERRARI</span><span class="msep">·</span>
+    <span class="mbrand">LAMBORGHINI</span><span class="msep">·</span>
+    <span class="mbrand">RANGE ROVER</span><span class="msep">·</span>
+    <span class="mbrand">AUDI</span><span class="msep">·</span>
+    <span class="mbrand">SAMSUNG</span><span class="msep">·</span>
+    <span class="mbrand">APPLE</span><span class="msep">·</span>
+    <span class="mbrand">ROLLS-ROYCE</span><span class="msep">·</span>
+    <span class="mbrand">MAYBACH</span><span class="msep">·</span>
+    <span class="mbrand">BENTLEY</span><span class="msep">·</span>
+    <span class="mbrand">MERCEDES-BENZ</span><span class="msep">·</span>
+    <span class="mbrand">BMW</span><span class="msep">·</span>
+    <span class="mbrand">TOYOTA</span><span class="msep">·</span>
+    <span class="mbrand">MAZDA</span><span class="msep">·</span>
+    <span class="mbrand">LEXUS</span><span class="msep">·</span>
+    <span class="mbrand">PORSCHE</span><span class="msep">·</span>
+    <span class="mbrand">FERRARI</span><span class="msep">·</span>
+    <span class="mbrand">LAMBORGHINI</span><span class="msep">·</span>
+    <span class="mbrand">RANGE ROVER</span><span class="msep">·</span>
+    <span class="mbrand">AUDI</span><span class="msep">·</span>
+    <span class="mbrand">SAMSUNG</span><span class="msep">·</span>
+    <span class="mbrand">APPLE</span>
+  </div>
+</div>
+
+<!-- LISTINGS -->
+<section id="listings-sec" style="background:var(--void);padding:70px 0 0">
+  <div class="sec-wrap" style="padding-top:0">
+    <div class="sec-eye">ALL LISTINGS</div>
+    <h2 class="sec-h">BROWSE <em>INVENTORY</em></h2>
+    <p class="sec-sub">Every vehicle, gadget and service — updated live by our team</p>
+    <div class="cat-tabs">
+      <button class="ctab on" onclick="filterCat('all',this)">All</button>
+      <button class="ctab" onclick="filterCat('sale',this)">🏷 For Sale</button>
+      <button class="ctab" onclick="filterCat('rental',this)">🔑 For Rent</button>
+      <button class="ctab" onclick="filterCat('electronics',this)">📱 Electronics</button>
+      <button class="ctab" onclick="filterCat('goods',this)">📦 General Goods</button>
+      <button class="ctab" onclick="filterCat('services',this)">🔧 Services</button>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+    <div id="no-res" style="display:none;text-align:center;padding:60px 20px;color:var(--silver)">
+      <div style="font-size:3rem;margin-bottom:12px">🚗</div>
+      <p>No listings in this category yet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<div class="why-sec">
+  <div style="max-width:1300px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:36px">
+      <div class="sec-eye" style="justify-content:center">WHY BIG SOMO</div>
+      <h2 class="sec-h" style="text-align:center">THE STANDARD FOR <em>EXCELLENCE</em></h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-icon">🏆</div>
+        <div class="feat-title">CERTIFIED VEHICLES</div>
+        <div class="feat-desc">Every car undergoes full mechanical inspection and documentation check before listing.</div></div>
+      <div class="feat-card"><div class="feat-icon">🔑</div>
+        <div class="feat-title">FLEXIBLE RENTALS</div>
+        <div class="feat-desc">Daily, weekly and monthly rental plans — luxury vehicles for weddings, events and corporate.</div></div>
+      <div class="feat-card"><div class="feat-icon">📱</div>
+        <div class="feat-title">GENUINE ELECTRONICS</div>
+        <div class="feat-desc">Authentic Samsung, Apple, Tecno and more — all devices come with valid warranties.</div></div>
+      <div class="feat-card"><div class="feat-icon">💳</div>
+        <div class="feat-title">FLEXIBLE PAYMENT</div>
+        <div class="feat-desc">Installment plans available. Mobile money, bank transfer and cash accepted.</div></div>
+      <div class="feat-card"><div class="feat-icon">🚗</div>
+        <div class="feat-title">TEST DRIVE AVAILABLE</div>
+        <div class="feat-desc">Book a test drive and experience the vehicle before purchasing or renting.</div></div>
+      <div class="feat-card"><div class="feat-icon">🛡️</div>
+        <div class="feat-title">AFTER-SALE SUPPORT</div>
+        <div class="feat-desc">Servicing advice, spare parts sourcing and technical support — always available.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact-sec" style="padding:70px 28px;background:var(--void)">
+  <div style="max-width:1080px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:36px">
+      <div class="sec-eye" style="justify-content:center">GET IN TOUCH</div>
+      <h2 class="sec-h" style="text-align:center">VISIT OR <em>ENQUIRE</em></h2>
+    </div>
+    <div class="contact-wrap">
+      <div class="c-left">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.55rem;
+          letter-spacing:2px;color:var(--white);margin-bottom:14px;line-height:1.1">
+          BIG SOMO<br><span style="color:var(--gold)">CARS &amp; ELECTRONICS</span>
+        </div>
+        <p style="font-size:.87rem;color:var(--silver);line-height:1.78;margin-bottom:20px">
+          Ghana's go-to destination for premium vehicles and genuine electronics. Visit our showroom or reach us anytime — we respond fast.
+        </p>
+        <div class="cdet"><span class="cdet-ic">📞</span><div class="cdet-in"><small>Phone / WhatsApp</small><a href="tel:+233555665429" style="color:var(--gold);font-weight:700;display:block">0555 665 429</a><a href="tel:+233509407010" style="color:var(--gold);font-weight:700;display:block;margin-top:2px">0509 407 010</a></div></div>
+        <div class="cdet"><span class="cdet-ic">📧</span><div class="cdet-in"><small>Email</small><a href="mailto:tonyodazi@gmail.com">tonyodazi@gmail.com</a></div></div>
+        <div class="cdet"><span class="cdet-ic">📍</span>
+          <div class="cdet-in"><small>Location</small>
+            <span>Accra, Ghana · Nationwide Delivery</span></div></div>
+        <div class="cdet"><span class="cdet-ic">🕐</span>
+          <div class="cdet-in"><small>Business Hours</small>
+            <span>Mon – Sat: 8 am – 7 pm</span></div></div>
+        <div style="margin-top:18px;font-size:.69rem;color:var(--ghost);letter-spacing:1.5px">
+          POWERED BY <span style="color:var(--gold);font-weight:700">SOMEFOST SOLUTIONS</span>
+        </div>
+      </div>
+      <div class="c-right">
+        <div style="font-family:'Rajdhani',sans-serif;font-size:1.05rem;font-weight:700;
+          color:var(--white);letter-spacing:.5px;margin-bottom:16px;
+          padding-bottom:11px;border-bottom:1px solid rgba(212,160,23,.14)">
+          SEND AN ENQUIRY
+        </div>
+        <div class="fg"><label>Full Name *</label><input id="cf-name" class="fi" placeholder="Your full name"></div>
+        <div class="fg"><label>Phone / WhatsApp *</label><input id="cf-phone" class="fi" placeholder="0555 665 429 / 0509 407 010"></div>
+        <div class="fg"><label>Email</label><input id="cf-email" class="fi" placeholder="your@email.com" type="email"></div>
+        <div class="fg"><label>Enquiry Type</label>
+          <select id="cf-type" class="fi">
+            <option value="purchase">Vehicle Purchase</option>
+            <option value="rental">Car Rental</option>
+            <option value="electronics">Electronics</option>
+            <option value="test-drive">Book Test Drive</option>
+            <option value="service">Service / Repair</option>
+            <option value="other">Other</option>
+          </select></div>
+        <div class="fg"><label>Message *</label>
+          <textarea id="cf-msg" class="fi" placeholder="Tell us what you're looking for…"></textarea></div>
+        <button class="btn-gold" style="width:100%;padding:12px;border-radius:8px;font-size:.91rem" onclick="submitEnquiry()">
+          SEND ENQUIRY →
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <b>BIG SOMO</b><span>CARS &amp; ELECTRONICS</span>
+      <p>Ghana's premium destination for luxury vehicles, genuine electronics, and general goods. Quality and trust guaranteed.</p>
+      <div style="margin-top:12px;font-size:.68rem;color:var(--ghost);letter-spacing:1.5px">
+        POWERED BY <span style="color:var(--gold);font-weight:700">SOMEFOST SOLUTIONS</span>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Vehicles</h4>
+      <a href="#" onclick="filterNav('sale')">Cars For Sale</a>
+      <a href="#" onclick="filterNav('rental')">Car Rentals</a>
+      <a href="#" onclick="document.getElementById('contact-sec').scrollIntoView({behavior:'smooth'})">Test Drive</a>
+      <a href="#" onclick="document.getElementById('contact-sec').scrollIntoView({behavior:'smooth'})">Importation</a>
+    </div>
+    <div class="foot-col">
+      <h4>Electronics</h4>
+      <a href="#" onclick="filterNav('electronics')">Smartphones</a>
+      <a href="#" onclick="filterNav('electronics')">Laptops &amp; Tablets</a>
+      <a href="#" onclick="filterNav('electronics')">Home Appliances</a>
+      <a href="#" onclick="filterNav('electronics')">Accessories</a>
+    </div>
+    <div class="foot-col">
+      <h4>Contact</h4>
+      <a href="tel:+233555665429" style="color:var(--gold);font-weight:700">0555 665 429</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="tel:+233509407010" style="color:var(--gold);font-weight:700">0509 407 010</a>
+      <a href="mailto:tonyodazi@gmail.com">tonyodazi@gmail.com</a>
+      <a href="#">Accra, Ghana</a>
+      <a href="#">Mon – Sat: 8am – 7pm</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2025 Big Somo Cars &amp; Electronics</span>
+    <span>Powered by <em>Somefost Solutions</em></span>
+  </div>
+</footer>
+</div><!-- /shop -->
+
+<!-- CART DRAWER -->
+<div class="cart-ov" id="cart-ov" onclick="cartOvClick(event)">
+  <div class="cart-drawer" onclick="event.stopPropagation()">
+    <div class="cart-hd">
+      <h2>ENQUIRY LIST</h2>
+      <button class="cart-x" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-body" id="cart-body"></div>
+    <div class="cart-foot" id="cart-foot"></div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-ov" id="mod" onclick="closeMod()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div id="mod-content"></div>
+    <button class="btn-gs" style="width:100%;padding:10px;margin-top:13px" onclick="closeMod()">CLOSE</button>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal-ov" id="ord-mod" onclick="this.classList.remove('on')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div id="ord-content"></div>
+    <button class="btn-gs" style="width:100%;padding:10px;margin-top:13px"
+      onclick="document.getElementById('ord-mod').classList.remove('on')">CLOSE</button>
+  </div>
+</div>
+
+<!-- ══ ADMIN PAGE ══ -->
+<div id="pg-admin" class="page">
+<div class="adm-wrap">
+  <div class="adm-top">
+    <h1>BIG SOMO <em>ADMIN</em></h1>
+    <div class="adm-top-r">
+      <span style="font-size:.68rem;color:var(--gold);letter-spacing:1.5px">SOMEFOST SOLUTIONS</span>
+      <button class="atbtn" onclick="goPage('shop')">← Shop</button>
+      <button class="atbtn" onclick="doLogout()">Logout</button>
+    </div>
+  </div>
+  <div class="adm-layout">
+    <div class="adm-side">
+      <div class="asi on" onclick="showPanel('dashboard',this)"><span class="ai">📊</span>Dashboard</div>
+      <div class="asi" onclick="showPanel('listings',this)"><span class="ai">🚗</span>Listings</div>
+      <div class="asi" onclick="showPanel('add-listing',this)"><span class="ai">➕</span>Add Listing</div>
+      <div class="asi" id="enq-nav" onclick="showPanel('enquiries',this)">
+        <span class="ai">📦</span>Enquiries
+        <span class="notif" id="enq-badge" style="display:none">0</span>
+      </div>
+      <div class="asi" onclick="showPanel('contacts',this)"><span class="ai">👥</span>Contacts</div>
+      <div class="asi" onclick="showPanel('broadcast',this)"><span class="ai">📢</span>Broadcast</div>
+    </div>
+    <div class="adm-main">
+
+      <!-- DASHBOARD -->
+      <div id="p-dashboard" class="apanel on">
+        <div class="adm-h">DASHBOARD</div>
+        <div class="adm-sub">Live overview — updates as customers enquire</div>
+        <div class="stat-grid" id="a-stats"></div>
+        <div class="acard">
+          <div class="acard-h">LATEST ENQUIRIES
+            <input class="ai-inp" placeholder="Search…"
+              style="width:170px;padding:6px 10px;font-size:.77rem"
+              oninput="renderEnqTable(this.value)">
+          </div>
+          <div style="overflow-x:auto" id="a-recent"></div>
+        </div>
+        <div class="acard">
+          <div class="acard-h">RECENT CUSTOMERS</div>
+          <div style="overflow-x:auto" id="a-rc"></div>
+        </div>
+      </div>
+
+      <!-- LISTINGS -->
+      <div id="p-listings" class="apanel">
+        <div class="adm-h">MANAGE LISTINGS</div>
+        <div class="adm-sub">Changes broadcast live to the shop immediately</div>
+        <div class="acard">
+          <div class="acard-h">ALL LISTINGS
+            <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
+              <select class="ssel" id="lcat-filter" style="padding:6px 10px" onchange="renderListingsTable()">
+                <option value="">All</option>
+                <option value="sale">For Sale</option>
+                <option value="rental">For Rent</option>
+                <option value="electronics">Electronics</option>
+                <option value="goods">Goods</option>
+                <option value="services">Services</option>
+              </select>
+              <button class="btn-gs" onclick="showPanel('add-listing',null)">+ Add New</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto" id="a-listings-tbl"></div>
+        </div>
+      </div>
+
+      <!-- ADD/EDIT LISTING -->
+      <div id="p-add-listing" class="apanel">
+        <div class="adm-h" id="lf-title">ADD NEW LISTING</div>
+        <div class="adm-sub">Saved listings appear instantly on the live shop</div>
+        <div class="acard">
+          <input type="hidden" id="eid">
+          <div class="fgrid2">
+            <div><label class="al">Title / Model *</label>
+              <input id="l-name" class="ai-inp" placeholder="e.g. 2023 Rolls-Royce Ghost"></div>
+            <div><label class="al">Brand / Make</label>
+              <input id="l-brand" class="ai-inp" placeholder="e.g. Rolls-Royce"></div>
+            <div><label class="al">Category *</label>
+              <select id="l-cat" class="ai-inp">
+                <option value="sale">Car For Sale</option>
+                <option value="rental">Car For Rent</option>
+                <option value="electronics">Electronics</option>
+                <option value="goods">General Goods</option>
+                <option value="services">Services</option>
+              </select></div>
+            <div><label class="al">Price (GHS) *</label>
+              <input id="l-price" class="ai-inp" type="number" placeholder="0" min="0" step="1"></div>
+            <div><label class="al">Price Unit</label>
+              <input id="l-unit" class="ai-inp" placeholder="e.g. per day, outright"></div>
+            <div><label class="al">Year</label>
+              <input id="l-year" class="ai-inp" placeholder="e.g. 2023"></div>
+            <div><label class="al">Condition</label>
+              <select id="l-cond" class="ai-inp">
+                <option>Brand New</option>
+                <option>Foreign Used</option>
+                <option>Ghanaian Used</option>
+                <option>Refurbished</option>
+              </select></div>
+            <div><label class="al">Availability</label>
+              <select id="l-avail" class="ai-inp">
+                <option>Available</option>
+                <option>Reserved</option>
+                <option>Sold</option>
+                <option>Rented Out</option>
+              </select></div>
+          </div>
+          <div style="margin-top:11px"><label class="al">Specs (comma-separated)</label>
+            <input id="l-specs" class="ai-inp" placeholder="V12 Engine, Sunroof, Leather Seats, 4WD"></div>
+          <div style="margin-top:11px"><label class="al">Description</label>
+            <textarea id="l-desc" class="ai-inp" placeholder="Describe the vehicle, gadget or service…"></textarea></div>
+          <div style="margin-top:11px"><label class="al">Badge</label>
+            <select id="l-badge" class="ai-inp" style="max-width:220px">
+              <option value="">None</option>
+              <option value="hot">HOT DEAL</option>
+              <option value="new">NEW ARRIVAL</option>
+              <option value="rent">AVAILABLE</option>
+              <option value="featured">FEATURED</option>
+            </select></div>
+          <div style="margin-top:13px"><label class="al">Upload Images (multiple)</label>
+            <div class="upload-area" onclick="document.getElementById('img-in').click()">
+              <input type="file" id="img-in" accept="image/*" multiple onchange="loadImgs(event)">
+              <div style="font-size:1.9rem;margin-bottom:5px">📸</div>
+              <div style="font-size:.81rem;color:var(--silver)">Click to upload car / product images</div>
+              <div style="font-size:.7rem;color:var(--ghost)">JPG / PNG / WEBP · Multiple supported</div>
+            </div>
+            <div id="img-prev" style="display:flex;flex-wrap:wrap;gap:7px;margin-top:9px"></div>
+          </div>
+          <div style="margin-top:18px;display:flex;gap:9px">
+            <button class="btn-gs" onclick="saveListing()">💾 Save &amp; Publish Live</button>
+            <button class="btn-gs" style="background:rgba(255,255,255,.1);color:var(--chrome)" onclick="clearLF()">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ENQUIRIES -->
+      <div id="p-enquiries" class="apanel">
+        <div class="adm-h">CUSTOMER ENQUIRIES</div>
+        <div class="adm-sub">All enquiries appear here in real time the moment a customer submits</div>
+        <div class="acard">
+          <div class="acard-h">ENQUIRIES
+            <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
+              <select class="ssel" id="enq-sf" style="padding:6px 10px" onchange="renderEnqTable()">
+                <option value="">All Status</option>
+                <option>New</option><option>Processing</option>
+                <option>Completed</option><option>Cancelled</option>
+              </select>
+              <input class="ai-inp" id="enq-q" placeholder="Search…"
+                style="width:155px;padding:6px 10px;font-size:.77rem" oninput="renderEnqTable()">
+            </div>
+          </div>
+          <div style="overflow-x:auto" id="a-enq-tbl"></div>
+        </div>
+      </div>
+
+      <!-- CONTACTS -->
+      <div id="p-contacts" class="apanel">
+        <div class="adm-h">CUSTOMER CONTACTS</div>
+        <div class="adm-sub">Every customer who enquired — full contact details for swift follow-up</div>
+        <div class="acard">
+          <div class="acard-h">CONTACTS DIRECTORY
+            <input class="ai-inp" id="c-q" placeholder="Search…"
+              style="width:170px;padding:6px 10px;font-size:.77rem" oninput="renderContactsTable()">
+          </div>
+          <div style="overflow-x:auto" id="a-contacts-tbl"></div>
+        </div>
+      </div>
+
+      <!-- BROADCAST -->
+      <div id="p-broadcast" class="apanel">
+        <div class="adm-h">BROADCAST</div>
+        <div class="adm-sub">Post announcements that appear live on the shop for all visitors</div>
+        <div class="acard">
+          <div class="acard-h">SITE ANNOUNCEMENT</div>
+          <div class="ann-wrap">
+            <span style="font-size:1.7rem">📢</span>
+            <textarea id="ann-text" placeholder="e.g. 🚗 NEW ARRIVAL: 2024 Rolls-Royce Cullinan just landed! Book a viewing today."></textarea>
+            <div style="display:flex;flex-direction:column;gap:7px">
+              <button class="btn-gs" onclick="broadcastAnn()">📡 Broadcast</button>
+              <button class="btn-del" onclick="clearAnn()">✕ Clear</button>
+            </div>
+          </div>
+          <p style="font-size:.78rem;color:var(--ghost);margin-top:6px">
+            ⚡ Appears instantly as a banner on the shop for every visitor.
+          </p>
+        </div>
+        <div class="acard">
+          <div class="acard-h">QUICK PRICE UPDATE</div>
+          <div id="price-quick" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px"></div>
+        </div>
+      </div>
+
+    </div><!-- /adm-main -->
+  </div><!-- /adm-layout -->
+</div><!-- /adm-wrap -->
+</div><!-- /pg-admin -->
+
+<!-- ══ JAVASCRIPT ══ -->
+<script>
+// ─── RAYS ─────────────────────────────
+(function(){
+  var g=document.getElementById('rays-g');
+  if(!g) return;
+  var svg='';
+  for(var i=0;i<24;i++){
+    var a=i*15, r=a*Math.PI/180;
+    var x1=(Math.cos(r)*40).toFixed(0), y1=(Math.sin(r)*40).toFixed(0);
+    var x2=(Math.cos(r)*600).toFixed(0), y2=(Math.sin(r)*600).toFixed(0);
+    var w=i%4===0?18:8;
+    svg+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+
+      '" stroke="url(#rg)" stroke-width="'+w+'" stroke-linecap="round" opacity="0.18"/>';
+  }
+  g.innerHTML=svg;
+})();
+
+// ─── STATE ────────────────────────────
+var imgArr=[], loggedIn=false, cart=[], activeCat='all';
+
+var DEFAULTS=[
+  {id:'l1',name:'2023 Rolls-Royce Ghost',brand:'Rolls-Royce',cat:'sale',
+   price:4200000,unit:'outright',year:'2023',cond:'Brand New',avail:'Available',
+   badge:'featured',specs:['V12 Biturbo','Starlight Headliner','Massage Seats','4WD','Night Vision'],
+   desc:'The pinnacle of automotive luxury. Features the iconic Starlight headliner, bespoke interior trim and full dealer warranty.',
+   imgs:['https://images.unsplash.com/photo-1631295868223-63265b40d9e4?w=800&q=80'],active:true},
+  {id:'l2',name:'2024 Mercedes-Maybach S680',brand:'Maybach',cat:'sale',
+   price:5800000,unit:'outright',year:'2024',cond:'Brand New',avail:'Available',
+   badge:'new',specs:['V12 Engine','Executive Rear Suite','Burmester 4D Audio','Rear Entertainment','Heated Everything'],
+   desc:'The ultimate long-wheelbase limousine. The Maybach S680 redefines what it means to be driven in style across Ghana.',
+   imgs:['https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&q=80'],active:true},
+  {id:'l3',name:'2023 Toyota Land Cruiser V8',brand:'Toyota',cat:'sale',
+   price:850000,unit:'outright',year:'2023',cond:'Foreign Used',avail:'Available',
+   badge:'hot',specs:['V8 4.5L Diesel','Full-Time 4WD','7-Seater','Leather Interior','Sunroof'],
+   desc:'The legendary Land Cruiser — built for every terrain Ghana offers. Full documentation, duty paid.',
+   imgs:['https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&q=80'],active:true},
+  {id:'l4',name:'2022 Mazda CX-5 GT',brand:'Mazda',cat:'sale',
+   price:380000,unit:'outright',year:'2022',cond:'Foreign Used',avail:'Available',
+   badge:'',specs:['2.5L Turbo AWD','Bose Audio','360° Camera','Head-Up Display','Radar Cruise'],
+   desc:'Award-winning SUV with Japanese precision engineering. Perfect for family and business use.',
+   imgs:['https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=800&q=80'],active:true},
+  {id:'l5',name:'2022 BMW 5 Series 530i',brand:'BMW',cat:'sale',
+   price:420000,unit:'outright',year:'2022',cond:'Foreign Used',avail:'Available',
+   badge:'',specs:['2.0L Turbo','Vernasca Leather','Curved Display','Harman Kardon','Parking Assist'],
+   desc:'The perfect blend of sport and luxury. M Sport package fitted, full service history available.',
+   imgs:['https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80'],active:true},
+  {id:'l6',name:'2023 Bentley Bentayga Speed',brand:'Bentley',cat:'rental',
+   price:8500,unit:'per day',year:'2023',cond:'Brand New',avail:'Available',
+   badge:'rent',specs:['6.0L W12','Diamond Quilting','Naim Audio','22-inch Wheels','Carbon Pack'],
+   desc:'Experience the world\'s fastest SUV. Available for weddings, corporate events and VIP transfers across Ghana.',
+   imgs:['https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800&q=80'],active:true},
+  {id:'l7',name:'2022 Range Rover Autobiography',brand:'Range Rover',cat:'rental',
+   price:5500,unit:'per day',year:'2022',cond:'Brand New',avail:'Available',
+   badge:'rent',specs:['P400e Hybrid','Executive Class Rear','Meridian Sound','Pivi Pro','Air Suspension'],
+   desc:'The ultimate luxury SUV experience. Perfect for executive transport, events and special occasions in Ghana.',
+   imgs:['https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&q=80'],active:true},
+  {id:'l8',name:'Apple iPhone 15 Pro Max',brand:'Apple',cat:'electronics',
+   price:12500,unit:'outright',year:'2024',cond:'Brand New',avail:'Available',
+   badge:'new',specs:['A17 Pro Chip','Titanium Frame','48MP ProCamera','USB-C','Action Button'],
+   desc:'Latest Apple flagship. Titanium design, the most advanced iPhone camera ever. Official warranty included.',
+   imgs:['https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=800&q=80'],active:true},
+  {id:'l9',name:'Samsung 75" QLED 4K TV',brand:'Samsung',cat:'electronics',
+   price:28000,unit:'outright',year:'2024',cond:'Brand New',avail:'Available',
+   badge:'',specs:['4K QLED','120Hz Panel','Dolby Atmos','Smart TV','HDR 2000'],
+   desc:'Cinema-quality picture in your living room. Smart TV with built-in streaming and gaming mode.',
+   imgs:['https://images.unsplash.com/photo-1593784991095-a205069470b6?w=800&q=80'],active:true},
+  {id:'l10',name:'MacBook Pro 16" M3 Max',brand:'Apple',cat:'electronics',
+   price:22000,unit:'outright',year:'2024',cond:'Brand New',avail:'Available',
+   badge:'',specs:['M3 Max Chip','36GB RAM','1TB SSD','Liquid Retina XDR','22hr Battery'],
+   desc:'The most powerful MacBook ever made. For creators, engineers and professionals who demand the best.',
+   imgs:['https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&q=80'],active:true},
+  {id:'l11',name:'Car Wash & Full Valet',brand:'Big Somo',cat:'services',
+   price:150,unit:'per session',year:'',cond:'',avail:'Available',
+   badge:'',specs:['Interior Deep Clean','Engine Bay','Polish & Wax','Tyre Dressing','Deodorize'],
+   desc:'Professional car detailing at our Accra centre or we come to you. Book a slot today.',
+   imgs:['https://images.unsplash.com/photo-1507136566006-cfc505b114fc?w=800&q=80'],active:true},
+  {id:'l12',name:'Vehicle Importation Service',brand:'Big Somo',cat:'services',
+   price:0,unit:'get quote',year:'',cond:'',avail:'Available',
+   badge:'',specs:['Any Brand','Door-to-Door','Full Documentation','Duty Clearing','Insurance'],
+   desc:'We handle the entire importation process — from sourcing your model abroad to delivering it to your door in Ghana.',
+   imgs:['https://images.unsplash.com/photo-1558981852-426c349f9396?w=800&q=80'],active:true},
+];
+
+var ST={listings:{},orders:{},contacts:{},announcement:'',ts:0};
+
+function loadST(){
+  try{
+    var s=localStorage.getItem('bs_st');
+    if(s){ST=Object.assign(ST,JSON.parse(s));}
+    if(!Object.keys(ST.listings).length){
+      DEFAULTS.forEach(function(l){ST.listings[l.id]=l;});saveST();
+    }
+  }catch(e){DEFAULTS.forEach(function(l){ST.listings[l.id]=l;});}
+}
+function saveST(){
+  ST.ts=Date.now();
+  try{localStorage.setItem('bs_st',JSON.stringify(ST));}catch(e){}
+  try{new BroadcastChannel('bigsomo_ch').postMessage(ST);}catch(e){}
+}
+try{
+  var bc2=new BroadcastChannel('bigsomo_ch');
+  bc2.onmessage=function(e){ST=Object.assign(ST,e.data);applyUI();};
+}catch(e){}
+setInterval(function(){
+  try{
+    var s=localStorage.getItem('bs_st');
+    if(s){var p=JSON.parse(s);if(p.ts>ST.ts){ST=Object.assign(ST,p);applyUI();}}
+  }catch(e){}
+},7000);
+function applyUI(){
+  renderShop();updateAnnBar();updateHeroCount();
+  if(loggedIn){renderDash();renderListingsTable();renderEnqTable();renderContactsTable();updateEnqBadge();renderPriceQuick();}
+}
+
+// ─── ROUTING ──────────────────────────
+function goPage(n){
+  if(n==='admin'&&!loggedIn)n='login';
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('on');});
+  document.getElementById('pg-'+n).classList.add('on');
+  if(n==='admin')applyUI();
+  if(n==='shop'){renderShop();updateAnnBar();}
+  window.scrollTo(0,0);
+}
+function filterNav(cat){
+  goPage('shop');
+  activeCat=cat;
+  document.querySelectorAll('.ctab').forEach(function(c){c.classList.remove('on');});
+  renderShop();
+  setTimeout(function(){document.getElementById('listings-sec').scrollIntoView({behavior:'smooth'});},100);
+}
+
+// ─── AUTH ─────────────────────────────
+function doLogin(){
+  var u=document.getElementById('lu').value.trim();
+  var p=document.getElementById('lp').value;
+  if(u==='admin'&&p==='bigsomo2025'){loggedIn=true;goPage('admin');toast('Welcome, Admin! 🚗','ok');}
+  else toast('Incorrect credentials.','err');
+}
+function doLogout(){loggedIn=false;goPage('shop');toast('Logged out.');}
+
+// ─── SHOP ─────────────────────────────
+function filterCat(cat,el){
+  activeCat=cat;
+  document.querySelectorAll('.ctab').forEach(function(c){c.classList.remove('on');});
+  if(el)el.classList.add('on');
+  renderShop();
+}
+function getListing(){return Object.values(ST.listings).filter(function(l){return l.active!==false;});}
+
+function renderShop(){
+  var g=document.getElementById('pgrid');if(!g)return;
+  var nr=document.getElementById('no-res');
+  var list=getListing();
+  if(activeCat!=='all')list=list.filter(function(l){return l.cat===activeCat;});
+  if(!list.length){g.style.display='none';if(nr)nr.style.display='block';return;}
+  g.style.display='grid';if(nr)nr.style.display='none';
+  var badgeMap={hot:'HOT DEAL',new:'NEW ARRIVAL',rent:'AVAILABLE',featured:'FEATURED'};
+  g.innerHTML=list.map(function(l){
+    var img=l.imgs&&l.imgs.length?l.imgs[0]:null;
+    var icon=l.cat==='electronics'?'📱':l.cat==='services'?'🔧':l.cat==='goods'?'📦':'🚗';
+    var price=l.price>0?'GHS '+Number(l.price).toLocaleString():'Contact for Price';
+    var specs=(l.specs||[]).slice(0,3).map(function(s){return '<span class="sc-chip">'+s+'</span>';}).join('');
+    var badge=l.badge&&badgeMap[l.badge]?'<span class="pcard-badge b-'+l.badge+'">'+badgeMap[l.badge]+'</span>':'';
+    var ac=l.avail==='Available'?'var(--green)':l.avail==='Sold'?'var(--red)':'var(--gold)';
+    return '<div class="pcard">'+
+      '<div class="pcard-thumb">'+
+        (img?'<img src="'+img+'" alt="'+l.name+'" onerror="this.parentElement.innerHTML=\'<div class=pcard-ph>'+icon+'</div>\'">'
+            :'<div class="pcard-ph">'+icon+'</div>')+
+        badge+
+        (l.avail?'<div class="avail-tag" style="color:'+ac+'">'+l.avail+'</div>':'')+
+      '</div>'+
+      '<div class="pcard-body">'+
+        '<div class="pcard-brand">'+(l.brand||l.cat)+'</div>'+
+        '<div class="pcard-name">'+l.name+'</div>'+
+        (l.year?'<div class="pcard-meta">'+l.year+(l.cond?' · '+l.cond:'')+'</div>':'')+
+        '<div class="spec-chips">'+specs+'</div>'+
+        '<div class="pcard-desc">'+(l.desc||'')+'</div>'+
+        '<div class="pcard-foot">'+
+          '<div><div class="pcard-price">'+price+'</div>'+
+          (l.unit&&l.price>0?'<span class="pcard-unit">'+l.unit+'</span>':'')+'</div>'+
+          '<div class="pcard-acts">'+
+            '<button class="bsm bsm-o" onclick="openDetail(\''+l.id+'\')">Details</button>'+
+            '<button class="bsm bsm-g" onclick="addCart(\''+l.id+'\')">Enquire</button>'+
+          '</div>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+}
+function updateHeroCount(){
+  var el=document.getElementById('h-cars');if(!el)return;
+  el.textContent=getListing().filter(function(l){return l.cat==='sale'||l.cat==='rental';}).length+'+';}
+
+// ─── ANNOUNCEMENT ─────────────────────
+function updateAnnBar(){
+  var bar=document.getElementById('ann-bar');if(!bar)return;
+  if(ST.announcement&&ST.announcement.trim()){bar.textContent=ST.announcement;bar.style.display='block';}
+  else bar.style.display='none';
+}
+function broadcastAnn(){ST.announcement=document.getElementById('ann-text').value.trim();saveST();updateAnnBar();toast('📡 Broadcast sent!','ok');}
+function clearAnn(){document.getElementById('ann-text').value='';ST.announcement='';saveST();updateAnnBar();toast('Cleared.');}
+
+// ─── DETAIL MODAL ─────────────────────
+function openDetail(lid){
+  var l=ST.listings[lid];if(!l)return;
+  var price=l.price>0?'GHS '+Number(l.price).toLocaleString()+' '+l.unit:'Contact for Price';
+  var imgs=l.imgs&&l.imgs.length?l.imgs:[];
+  var wa='https://wa.me/233555665429?text='+encodeURIComponent('Hi, I\'m interested in: '+l.name);
+  document.getElementById('mod-content').innerHTML=
+    (imgs.length?'<img src="'+imgs[0]+'" alt="" style="width:100%;height:255px;object-fit:cover;border-radius:var(--r);margin-bottom:14px">':'')+
+    '<h2>'+l.name+'</h2>'+
+    '<div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:11px">'+
+      (l.year?'<span class="sc-chip">'+l.year+'</span>':'')+
+      (l.cond?'<span class="sc-chip">'+l.cond+'</span>':'')+
+      (l.avail?'<span class="sc-chip" style="color:var(--gold)">'+l.avail+'</span>':'')+
+    '</div>'+
+    '<div style="font-family:Bebas Neue,sans-serif;font-size:1.75rem;color:var(--gold);letter-spacing:1px;margin-bottom:11px">'+price+'</div>'+
+    '<p style="font-size:.87rem;color:var(--silver);line-height:1.7;margin-bottom:13px">'+(l.desc||'')+'</p>'+
+    (l.specs&&l.specs.length?
+      '<div style="margin-bottom:13px"><div style="font-size:.68rem;font-weight:700;letter-spacing:2px;color:var(--gold);margin-bottom:7px">FEATURES</div>'+
+      '<div style="display:flex;flex-wrap:wrap;gap:6px">'+l.specs.map(function(s){return '<span class="sc-chip">'+s+'</span>';}).join('')+'</div></div>':'')+
+    '<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:6px">'+
+      '<button class="btn-gs" onclick="addCart(\''+l.id+'\');closeMod()">Add to Enquiry List</button>'+
+      '<a href="tel:+233555665429" class="btn-gs" style="background:rgba(255,255,255,.1);color:var(--chrome);text-decoration:none">📞 Call</a>'+
+      '<a href="'+wa+'" target="_blank" class="btn-gs" style="background:#25D366;color:#fff;text-decoration:none">WhatsApp</a>'+
+    '</div>';
+  document.getElementById('mod').classList.add('on');
+}
+function closeMod(){document.getElementById('mod').classList.remove('on');}
+
+// ─── CART ─────────────────────────────
+function addCart(lid){
+  var l=ST.listings[lid];if(!l)return;
+  var ex=cart.find(function(x){return x.id===lid;});
+  if(ex)ex.qty++;
+  else cart.push({id:lid,name:l.name,price:l.price,unit:l.unit||'',
+    emoji:l.cat==='electronics'?'📱':l.cat==='services'?'🔧':'🚗',
+    img:l.imgs&&l.imgs.length?l.imgs[0]:null,qty:1});
+  syncBadge();toast('Added to enquiry list!','ok');
+}
+function syncBadge(){
+  var t=cart.reduce(function(s,i){return s+i.qty;},0);
+  document.querySelectorAll('#cbadge').forEach(function(el){el.textContent=t;});
+}
+function toggleCart(){document.getElementById('cart-ov').classList.toggle('on');renderCart();}
+function cartOvClick(e){if(e.target===document.getElementById('cart-ov'))toggleCart();}
+function chQty(lid,d){
+  var it=cart.find(function(x){return x.id===lid;});if(!it)return;
+  it.qty+=d;if(it.qty<=0)cart=cart.filter(function(x){return x.id!==lid;});
+  syncBadge();renderCart();
+}
+function rmCart(lid){cart=cart.filter(function(x){return x.id!==lid;});syncBadge();renderCart();}
+
+function renderCart(){
+  var body=document.getElementById('cart-body'),foot=document.getElementById('cart-foot');
+  if(!body)return;
+  if(!cart.length){
+    body.innerHTML='<div style="text-align:center;padding:40px 14px;color:var(--silver)"><div style="font-size:2.8rem">🚗</div><p style="margin-top:10px">No items. Browse listings and click Enquire.</p></div>';
+    foot.innerHTML='';return;
+  }
+  body.innerHTML=cart.map(function(it){
+    return '<div class="citem">'+
+      '<div class="citem-thumb">'+(it.img?'<img src="'+it.img+'" alt="">':it.emoji)+'</div>'+
+      '<div style="flex:1;min-width:0">'+
+        '<div class="citem-name">'+it.name+'</div>'+
+        '<div class="citem-sub">'+(it.price>0?'GHS '+Number(it.price).toLocaleString()+' '+it.unit:'Price on enquiry')+'</div>'+
+        '<div class="citem-row">'+
+          '<button class="qbtn" onclick="chQty(\''+it.id+'\',-1)">−</button>'+
+          '<span class="qnum">'+it.qty+'</span>'+
+          '<button class="qbtn" onclick="chQty(\''+it.id+'\',1)">+</button>'+
+          '<button class="rm-btn" onclick="rmCart(\''+it.id+'\')">Remove</button>'+
+        '</div>'+
+      '</div></div>';
+  }).join('');
+  foot.innerHTML=
+    '<div class="ctot-r"><span>Items</span><span>'+cart.reduce(function(s,i){return s+i.qty;},0)+'</span></div>'+
+    '<div class="ctot-r big"><span>Pricing</span><span style="font-size:.8rem">Confirmed on call</span></div>'+
+    '<div style="margin:12px 0 7px;font-weight:600;font-size:.85rem;color:var(--chrome)">YOUR DETAILS</div>'+
+    '<div class="co-form">'+
+      '<input id="co-n" placeholder="Full Name *">'+
+      '<input id="co-p" placeholder="Phone / WhatsApp *">'+
+      '<input id="co-e" placeholder="Email (optional)" type="email">'+
+      '<input id="co-a" placeholder="Location / Address">'+
+      '<select id="co-t"><option value="purchase">Interested in Purchase</option>'+
+        '<option value="rental">Interested in Rental</option>'+
+        '<option value="info">Need more information</option></select>'+
+      '<button class="place-btn" onclick="placeEnquiry()">📤 SEND ENQUIRY →</button>'+
+    '</div>';
+}
+
+function placeEnquiry(){
+  var n=gv('co-n'),p=gv('co-p');
+  if(!n||!p){toast('Name and phone required.','err');return;}
+  var oid='ENQ-'+Date.now();
+  ST.orders[oid]={id:oid,date:now(),name:n,phone:p,email:gv('co-e'),
+    address:gv('co-a'),type:gv('co-t'),
+    items:cart.map(function(i){return {name:i.name,qty:i.qty,price:i.price,unit:i.unit};}),
+    status:'New',source:'Cart'};
+  upsertContact(n,p,gv('co-e'),gv('co-a'),'Cart Enquiry');
+  saveST();cart=[];syncBadge();
+  document.getElementById('cart-ov').classList.remove('on');
+  toast('🎉 Enquiry sent! We will contact you shortly.','ok');
+  notifyAdmin(n);
+}
+
+// ─── CONTACT FORM ─────────────────────
+function submitEnquiry(){
+  var n=gv('cf-name'),p=gv('cf-phone'),m=gv('cf-msg');
+  if(!n||!p||!m){toast('Please fill in name, phone and message.','err');return;}
+  var oid='ENQ-'+Date.now();
+  ST.orders[oid]={id:oid,date:now(),name:n,phone:p,email:gv('cf-email'),
+    address:'',type:gv('cf-type'),notes:m,
+    items:[{name:'Enquiry: '+gv('cf-type'),qty:1,price:0,unit:''}],
+    status:'New',source:'Contact Form'};
+  upsertContact(n,p,gv('cf-email'),'',gv('cf-type'));
+  saveST();
+  ['cf-name','cf-phone','cf-email','cf-msg'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+  toast('✅ Enquiry sent! We\'ll contact you soon.','ok');
+  notifyAdmin(n);
+}
+
+// ─── CONTACTS ─────────────────────────
+function upsertContact(name,phone,email,address,source){
+  var key='C_'+phone.replace(/\D/g,'');
+  var ex=ST.contacts[key];
+  if(ex){ex.count=(ex.count||1)+1;ex.last=now();ex.email=ex.email||email;}
+  else ST.contacts[key]={id:key,name:name,phone:phone,email:email||'',
+    address:address,source:source,joined:now(),last:now(),count:1};
+}
+
+// ─── ADMIN NOTIF ──────────────────────
+function notifyAdmin(name){
+  updateEnqBadge();
+  var orig=document.title,i=0;
+  var iv=setInterval(function(){
+    document.title=i++%2?'🔔 NEW ENQUIRY!':orig;
+    if(i>10){clearInterval(iv);document.title=orig;}
+  },700);
+}
+function updateEnqBadge(){
+  var b=document.getElementById('enq-badge');if(!b)return;
+  var n=Object.values(ST.orders).filter(function(o){return o.status==='New';}).length;
+  b.style.display=n>0?'flex':'none';b.textContent=n;
+}
+
+// ─── ADMIN PANELS ─────────────────────
+function showPanel(name,el){
+  document.querySelectorAll('.apanel').forEach(function(p){p.classList.remove('on');});
+  document.querySelectorAll('.asi').forEach(function(i){i.classList.remove('on');});
+  document.getElementById('p-'+name).classList.add('on');
+  if(el)el.classList.add('on');
+  if(name==='dashboard')renderDash();
+  if(name==='listings')renderListingsTable();
+  if(name==='enquiries'){renderEnqTable();updateEnqBadge();}
+  if(name==='contacts')renderContactsTable();
+  if(name==='broadcast'){renderPriceQuick();var a=ST.announcement;if(a)document.getElementById('ann-text').value=a;}
+}
+
+function renderDash(){
+  var orders=Object.values(ST.orders),contacts=Object.values(ST.contacts);
+  var listings=getListing();
+  var newN=orders.filter(function(o){return o.status==='New';}).length;
+  document.getElementById('a-stats').innerHTML=
+    '<div class="sc"><div class="sv">'+listings.length+'</div><div class="sl">Active Listings</div></div>'+
+    '<div class="sc e"><div class="sv">'+orders.length+'</div><div class="sl">Total Enquiries</div></div>'+
+    '<div class="sc b"><div class="sv">'+contacts.length+'</div><div class="sl">Customers</div></div>'+
+    '<div class="sc r"><div class="sv">'+newN+'</div><div class="sl">New Enquiries</div></div>';
+
+  var rc=document.getElementById('a-recent');
+  var list=orders.slice().sort(function(a,b){return (b.date||'')>(a.date||'')?1:-1;}).slice(0,8);
+  if(!list.length){rc.innerHTML=empty('📦','No enquiries yet.');return;}
+  rc.innerHTML=mkTbl(['Ref','Date','Customer','Phone','Type','Status','Action'],
+    list.map(function(o){return [
+      '<code style="font-size:.69rem">'+o.id+'</code>',
+      '<span style="font-size:.74rem">'+o.date+'</span>',
+      '<strong>'+o.name+'</strong>',
+      '<a href="tel:'+o.phone+'" style="color:var(--gold);font-weight:700">'+o.phone+'</a>',
+      '<span style="font-size:.72rem;color:var(--silver)">'+(o.type||o.source||'—')+'</span>',
+      '<span class="dbadge db-'+((o.status||'new').toLowerCase())+'">'+o.status+'</span>',
+      '<button class="btn-ed" onclick="openOrdMod(\''+o.id+'\')">View</button>'+
+      '<select class="ssel" onchange="setStatus(\''+o.id+'\',this.value)">'+
+        '<option>New</option><option>Processing</option><option>Completed</option><option>Cancelled</option>'+
+      '</select>'
+    ];}));
+
+  var rcc=document.getElementById('a-rc');
+  var cl=contacts.slice(0,6);
+  if(!cl.length){rcc.innerHTML=empty('👥','No contacts yet.');return;}
+  rcc.innerHTML=mkTbl(['Name','Phone','Email','Source','Enquiries','Last'],
+    cl.map(function(c){return [
+      '<strong>'+c.name+'</strong>',
+      '<a href="tel:'+c.phone+'" style="color:var(--gold);font-weight:700">'+c.phone+'</a>',
+      c.email||'—',
+      '<span style="font-size:.71rem;color:var(--silver)">'+c.source+'</span>',
+      '<strong style="color:var(--gold)">'+(c.count||1)+'</strong>',
+      '<span style="font-size:.73rem">'+c.last+'</span>'
+    ];}));
+}
+
+function renderListingsTable(){
+  var t=document.getElementById('a-listings-tbl');if(!t)return;
+  var cf=(document.getElementById('lcat-filter')||{}).value||'';
+  var list=Object.values(ST.listings);
+  if(cf)list=list.filter(function(l){return l.cat===cf;});
+  if(!list.length){t.innerHTML=empty('🚗','No listings yet.');return;}
+  t.innerHTML=mkTbl(['','Title','Brand','Cat','Price','Cond','Avail','Visible','Actions'],
+    list.map(function(l){
+      var icon=l.cat==='electronics'?'📱':l.cat==='services'?'🔧':'🚗';
+      return [
+        l.imgs&&l.imgs.length?'<img src="'+l.imgs[0]+'" style="width:48px;height:36px;object-fit:cover;border-radius:5px">':'<span style="font-size:1.3rem">'+icon+'</span>',
+        '<strong style="color:var(--chrome)">'+l.name+'</strong>',
+        l.brand||'—',
+        '<span style="font-size:.7rem;color:var(--gold)">'+l.cat+'</span>',
+        l.price>0?'GHS '+Number(l.price).toLocaleString():'Quote',
+        '<span style="font-size:.71rem">'+(l.cond||'—')+'</span>',
+        '<span style="font-size:.71rem;color:'+(l.avail==='Available'?'var(--green)':'var(--red)')+'">'+l.avail+'</span>',
+        '<button onclick="toggleL(\''+l.id+'\')" style="background:'+(l.active!==false?'rgba(34,197,94,.12)':'rgba(232,52,26,.12)')+
+          ';color:'+(l.active!==false?'var(--green)':'var(--red)')+
+          ';border:1px solid '+(l.active!==false?'rgba(34,197,94,.2)':'rgba(232,52,26,.2)')+
+          ';padding:4px 9px;border-radius:9px;font-size:.69rem;font-weight:700;cursor:pointer">'+
+          (l.active!==false?'✓ Live':'✗ Hidden')+'</button>',
+        '<button class="btn-ed" onclick="editL(\''+l.id+'\')">Edit</button> '+
+        '<button class="btn-del" onclick="delL(\''+l.id+'\')">Delete</button>'
+      ];
+    }));
+}
+
+function renderEnqTable(q){
+  var t=document.getElementById('a-enq-tbl');if(!t)return;
+  var sq=(q!==undefined?q:((document.getElementById('enq-q')||{}).value||'')).toLowerCase();
+  var sf=((document.getElementById('enq-sf')||{}).value||'');
+  var list=Object.values(ST.orders).sort(function(a,b){return (b.date||'')>(a.date||'')?1:-1;});
+  if(sq)list=list.filter(function(o){return [o.id,o.name,o.phone,o.status,o.email].join(' ').toLowerCase().includes(sq);});
+  if(sf)list=list.filter(function(o){return o.status===sf;});
+  if(!list.length){t.innerHTML=empty('📦','No enquiries found.');return;}
+  t.innerHTML=mkTbl(['Ref','Date','Customer','Phone','Email','Type','Status','Action'],
+    list.map(function(o){return [
+      '<code style="font-size:.69rem">'+o.id+'</code>',
+      '<span style="font-size:.73rem">'+o.date+'</span>',
+      '<strong style="color:var(--chrome)">'+o.name+'</strong>',
+      '<a href="tel:'+o.phone+'" style="color:var(--gold);font-weight:700">'+o.phone+'</a>',
+      o.email?'<a href="mailto:'+o.email+'" style="color:var(--silver);font-size:.77rem">'+o.email+'</a>':'—',
+      '<span style="font-size:.71rem;color:var(--silver)">'+(o.type||o.source||'—')+'</span>',
+      '<span class="dbadge db-'+((o.status||'new').toLowerCase())+'">'+o.status+'</span>',
+      '<button class="btn-ed" onclick="openOrdMod(\''+o.id+'\')">Details</button>'+
+      '<select class="ssel" onchange="setStatus(\''+o.id+'\',this.value)">'+
+        '<option>New</option><option>Processing</option><option>Completed</option><option>Cancelled</option>'+
+      '</select>'
+    ];}));
+}
+
+function renderContactsTable(){
+  var t=document.getElementById('a-contacts-tbl');if(!t)return;
+  var q=((document.getElementById('c-q')||{}).value||'').toLowerCase();
+  var list=Object.values(ST.contacts);
+  if(q)list=list.filter(function(c){return [c.name,c.phone,c.email,c.address].join(' ').toLowerCase().includes(q);});
+  if(!list.length){t.innerHTML=empty('👥','No contacts yet.');return;}
+  t.innerHTML=mkTbl(['Name','Phone','Email','Address','Source','Enquiries','Joined','Last','Actions'],
+    list.map(function(c){return [
+      '<strong style="color:var(--chrome)">'+c.name+'</strong>',
+      '<a href="tel:'+c.phone+'" style="color:var(--gold);font-weight:700">'+c.phone+'</a>',
+      c.email?'<a href="mailto:'+c.email+'" style="color:var(--silver)">'+c.email+'</a>':'—',
+      '<span style="font-size:.75rem">'+(c.address||'—')+'</span>',
+      '<span style="font-size:.71rem;color:var(--silver)">'+c.source+'</span>',
+      '<strong style="color:var(--gold)">'+(c.count||1)+'</strong>',
+      '<span style="font-size:.73rem">'+c.joined+'</span>',
+      '<span style="font-size:.73rem">'+c.last+'</span>',
+      '<a href="tel:'+c.phone+'" class="btn-ed" style="text-decoration:none">📞 Call</a>'+
+      (c.email?' <a href="mailto:'+c.email+'" class="btn-ed" style="text-decoration:none">📧</a>':'')
+    ];}));
+}
+
+function renderPriceQuick(){
+  var el=document.getElementById('price-quick');if(!el)return;
+  var list=getListing();
+  if(!list.length){el.innerHTML='<p style="color:var(--silver);font-size:.82rem">No listings yet.</p>';return;}
+  el.innerHTML=list.map(function(l){
+    var icon=l.cat==='electronics'?'📱':l.cat==='services'?'🔧':'🚗';
+    return '<div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);'+
+      'border-radius:var(--rsm);padding:11px;display:flex;align-items:center;gap:9px">'+
+      '<span style="font-size:1.25rem">'+icon+'</span>'+
+      '<div style="flex:1;min-width:0">'+
+        '<div style="font-size:.77rem;font-weight:600;color:var(--chrome);margin-bottom:4px;'+
+          'overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+l.name+'</div>'+
+        '<div style="display:flex;align-items:center;gap:5px">'+
+          '<span style="font-size:.69rem;color:var(--silver)">GHS</span>'+
+          '<input type="number" value="'+l.price+'" step="1000" min="0"'+
+            ' style="width:90px;padding:4px 7px;border:1px solid rgba(255,255,255,.1);'+
+            'border-radius:5px;font-size:.82rem;background:rgba(255,255,255,.04);'+
+            'color:var(--white);outline:none;font-family:Inter,sans-serif"'+
+            ' onchange="quickP(\''+l.id+'\',this.value)">'+
+          '<span style="font-size:.69rem;color:var(--silver)">'+(l.unit||'')+'</span>'+
+        '</div>'+
+      '</div></div>';
+  }).join('');
+}
+function quickP(lid,v){var l=ST.listings[lid];if(!l)return;l.price=parseFloat(v)||0;saveST();toast('💰 Price updated!','ok');}
+
+// ─── ORD MODAL ────────────────────────
+function openOrdMod(oid){
+  var o=ST.orders[oid];if(!o)return;
+  var wa='https://wa.me/233555665429?text='+encodeURIComponent('Hi, I am enquiring about: '+o.name);
+  document.getElementById('ord-content').innerHTML=
+    '<h2>ENQUIRY — '+o.id+'</h2>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;font-size:.85rem">'+
+      [['Date',o.date],['Status','<span class="dbadge db-'+((o.status||'new').toLowerCase())+'">'+o.status+'</span>'],
+       ['Customer','<strong style="color:var(--chrome)">'+o.name+'</strong>'],
+       ['Phone','<a href="tel:'+o.phone+'" style="color:var(--gold);font-weight:700">'+o.phone+'</a>'],
+       ['Email',o.email||'—'],['Type',(o.type||o.source||'—')],
+       ['Address',o.address||'—'],['Source',o.source||'—']]
+      .map(function(pair){return '<div><div style="font-size:.63rem;font-weight:700;letter-spacing:1px;color:var(--ghost);text-transform:uppercase;margin-bottom:2px">'+pair[0]+'</div><div>'+pair[1]+'</div></div>';})
+      .join('')+
+    '</div>'+
+    (o.notes?'<div style="background:rgba(212,160,23,.07);border:1px solid rgba(212,160,23,.2);padding:10px 12px;border-radius:var(--rsm);margin-bottom:12px;font-size:.84rem;color:var(--chrome)"><strong style="color:var(--gold)">Notes:</strong> '+o.notes+'</div>':'')+
+    '<table style="width:100%;border-collapse:collapse;font-size:.79rem">'+
+    '<thead><tr style="background:rgba(212,160,23,.08)">'+
+    '<th style="padding:7px 9px;text-align:left;color:var(--gold);font-size:.69rem;letter-spacing:1px">ITEM</th>'+
+    '<th style="padding:7px;text-align:center;color:var(--gold);font-size:.69rem">QTY</th>'+
+    '<th style="padding:7px;text-align:right;color:var(--gold);font-size:.69rem">PRICE</th>'+
+    '</tr></thead><tbody>'+
+    (o.items||[]).map(function(i){return '<tr style="border-bottom:1px solid rgba(255,255,255,.05)">'+
+      '<td style="padding:8px 9px;color:var(--chrome)">'+i.name+'</td>'+
+      '<td style="padding:8px;text-align:center;color:var(--silver)">'+i.qty+'</td>'+
+      '<td style="padding:8px;text-align:right;color:var(--gold)">'+(i.price>0?'GHS '+Number(i.price).toLocaleString():'On enquiry')+'</td>'+
+      '</tr>';}).join('')+
+    '</tbody></table>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">'+
+      '<a href="tel:'+o.phone+'" class="btn-gs" style="text-decoration:none">📞 Call</a>'+
+      (o.email?'<a href="mailto:'+o.email+'" class="btn-gs" style="text-decoration:none;background:rgba(255,255,255,.1);color:var(--chrome)">📧 Email</a>':'')+
+      '<a href="'+wa+'" target="_blank" class="btn-gs" style="background:#25D366;color:#fff;text-decoration:none">WhatsApp</a>'+
+      '<select class="ssel" style="padding:8px 10px" onchange="setStatus(\''+o.id+'\',this.value)">'+
+        '<option>New</option><option>Processing</option><option>Completed</option><option>Cancelled</option>'+
+      '</select>'+
+    '</div>';
+  document.getElementById('ord-mod').classList.add('on');
+}
+
+// ─── LISTING CRUD ─────────────────────
+function loadImgs(e){
+  var files=Array.from(e.target.files).slice(0,6);
+  imgArr=[];
+  var pr=document.getElementById('img-prev');pr.innerHTML='';
+  files.forEach(function(f){
+    if(f.size>5*1024*1024){toast('Image too large (max 5MB)','err');return;}
+    var r=new FileReader();
+    r.onload=function(ev){
+      imgArr.push(ev.target.result);
+      var img=document.createElement('img');
+      img.src=ev.target.result;
+      img.style.cssText='width:90px;height:68px;object-fit:cover;border-radius:6px;border:1px solid rgba(212,160,23,.3)';
+      pr.appendChild(img);
+    };
+    r.readAsDataURL(f);
+  });
+}
+function saveListing(){
+  var name=gv('l-name');
+  if(!name){toast('Title is required.','err');return;}
+  var eid=gv('eid'),lid=eid||'l'+Date.now();
+  var specs=gv('l-specs').split(',').map(function(s){return s.trim();}).filter(Boolean);
+  var existImgs=eid&&ST.listings[eid]?ST.listings[eid].imgs:[];
+  ST.listings[lid]={
+    id:lid,name:name,brand:gv('l-brand'),cat:gv('l-cat')||'sale',
+    price:parseFloat(gv('l-price'))||0,unit:gv('l-unit')||'outright',
+    year:gv('l-year'),cond:gv('l-cond')||'Brand New',
+    avail:gv('l-avail')||'Available',badge:gv('l-badge'),
+    specs:specs,desc:gv('l-desc'),
+    imgs:imgArr.length?imgArr:existImgs,
+    active:true
+  };
+  saveST();renderShop();clearLF();
+  toast('✅ Listing saved & live on shop!','ok');
+  showPanel('listings',document.querySelector('.asi[onclick*="\'listings\'"]'));
+}
+function clearLF(){
+  ['l-name','l-brand','l-price','l-unit','l-year','l-specs','l-desc','eid'].forEach(function(id){
+    var el=document.getElementById(id);if(el)el.value='';
+  });
+  document.getElementById('l-cat').value='sale';
+  document.getElementById('l-cond').value='Brand New';
+  document.getElementById('l-avail').value='Available';
+  document.getElementById('l-badge').value='';
+  imgArr=[];
+  var pr=document.getElementById('img-prev');if(pr)pr.innerHTML='';
+  document.getElementById('lf-title').textContent='ADD NEW LISTING';
+}
+function editL(lid){
+  var l=ST.listings[lid];if(!l)return;
+  document.getElementById('l-name').value=l.name||'';
+  document.getElementById('l-brand').value=l.brand||'';
+  document.getElementById('l-cat').value=l.cat||'sale';
+  document.getElementById('l-price').value=l.price||'';
+  document.getElementById('l-unit').value=l.unit||'';
+  document.getElementById('l-year').value=l.year||'';
+  document.getElementById('l-cond').value=l.cond||'Brand New';
+  document.getElementById('l-avail').value=l.avail||'Available';
+  document.getElementById('l-badge').value=l.badge||'';
+  document.getElementById('l-specs').value=(l.specs||[]).join(', ');
+  document.getElementById('l-desc').value=l.desc||'';
+  document.getElementById('eid').value=lid;
+  document.getElementById('lf-title').textContent='EDIT LISTING';
+  if(l.imgs&&l.imgs.length){
+    imgArr=l.imgs.slice();
+    var pr=document.getElementById('img-prev');pr.innerHTML='';
+    l.imgs.forEach(function(src){
+      var img=document.createElement('img');
+      img.src=src;
+      img.style.cssText='width:90px;height:68px;object-fit:cover;border-radius:6px;border:1px solid rgba(212,160,23,.3)';
+      pr.appendChild(img);
+    });
+  }
+  showPanel('add-listing',document.querySelector('.asi[onclick*="add-listing"]'));
+}
+function toggleL(lid){var l=ST.listings[lid];if(!l)return;l.active=l.active===false;saveST();renderListingsTable();renderShop();toast(l.active?'✓ Listing live on shop':'✗ Listing hidden');}
+function delL(lid){if(!confirm('Delete this listing? It will be removed from the shop immediately.'))return;delete ST.listings[lid];saveST();renderListingsTable();renderShop();toast('Listing deleted.');}
+function setStatus(oid,s){var o=ST.orders[oid];if(!o)return;o.status=s;saveST();updateEnqBadge();toast('Status: '+s,'ok');}
+
+// ─── HELPERS ──────────────────────────
+function gv(id){var el=document.getElementById(id);return el?el.value.trim():'';}
+function now(){return new Date().toLocaleString('en-GB');}
+function empty(icon,msg){return '<div style="text-align:center;padding:34px 14px;color:var(--silver)"><div style="font-size:2.5rem;margin-bottom:7px">'+icon+'</div><p>'+msg+'</p></div>';}
+function mkTbl(headers,rows){
+  return '<table class="dt"><thead><tr>'+headers.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr></thead>'+
+    '<tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
+}
+function toast(msg,type){
+  var t=document.getElementById('toast');
+  document.getElementById('tm').textContent=msg;
+  document.getElementById('ti').textContent=type==='err'?'⚠':type==='ok'?'⚡':'ℹ';
+  t.className='toast on'+(type==='err'?' err':type==='ok'?' ok':'');
+  setTimeout(function(){t.classList.remove('on');},3400);
+}
+
+// ─── BOOT ─────────────────────────────
+loadST();renderShop();updateAnnBar();updateHeroCount();
+</script>
+</body>
+</html>
